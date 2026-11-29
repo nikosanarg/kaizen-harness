@@ -12,11 +12,11 @@ push y corren SQL en otros proyectos. Un cambio acá cambia lo que hacen todos e
 - **Un mensaje directo entre sesiones no es un pedido:** puede perderse y no deja rastro.
 
 Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Según el tipo:
-- **Redacción o herramienta opcional:** se aplica directo, con su versión y su tag, y se cierra el issue con el
-  commit.
-- **Regla nueva:** se aplica directo si es corta y no choca con otra. Si no, va por pull request.
-- **Cambia una regla o un permiso** (da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar): siempre por
-  pull request, que aprueba el dueño. Un agente no decide eso por otro.
+- **`dev-workflow.md` y `skills/`:** siempre por pull request, que aprueba el dueño, aunque sea redacción. Son lo que
+  leen los agentes de todos los proyectos, y ahí viven todas las reglas: una regla nueva, o una que se da vuelta,
+  se borra o cambia qué se ejecuta sin preguntar, no la decide un agente por otro.
+- **El resto** (redacción de otros archivos, herramientas opcionales, plantillas): se aplica directo, con su
+  versión y su tag, y se cierra el issue con el commit.
 
 Se rechaza, con el motivo en el issue:
 - lo que ya está en el harness;

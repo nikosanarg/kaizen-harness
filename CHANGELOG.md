@@ -8,6 +8,16 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 2.2.1 — 2026-11-29
+
+**`dev-workflow.md`: menos repetición en el routing.** Se borran el ejemplo que recorría la tabla a mano y la
+viñeta de "Cambio trivial", que repetía la fila; su "si deja de serlo, se reclasifica" pasa a la fila. Libera
+cuatro líneas del presupuesto sin cambiar qué carga un agente. Fuente: el archivo estaba en 148 de 150 líneas.
+
+**`CONTRIBUTING.md`: todo cambio a `dev-workflow.md` o a `skills/` va por pull request.** "Pedir un cambio"
+dejaba aplicar directo la redacción y las reglas cortas, y "Editar" mandaba todo cambio a esos archivos por pull
+request. Quedó lo segundo. Fuente: el dueño, al ver la contradicción.
+
 ## 2.2.0 — 2026-11-28
 
 **El harness se pide, no se edita desde otro trabajo.** Un agente que trabaja en otro proyecto propone por issue
