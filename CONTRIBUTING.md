@@ -5,18 +5,19 @@ push y corren SQL en otros proyectos. Un cambio acá cambia lo que hacen todos e
 
 ## Pedir un cambio
 
-**Desde el trabajo en otro proyecto, el harness no se edita: se pide.** Se abre un issue con la plantilla
-"Propuesta de cambio" (etiqueta `propuesta`).
-- **Si el agente no puede abrir un issue** (sin acceso ni herramienta), escribe la propuesta en su feedback, con las
-  mismas secciones, y la abre quien coordina.
+**Desde el trabajo en otro proyecto, el harness no se edita: se pide, con una rama.** Sale de `master`, se llama
+`propuesta/<proyecto>-<tema>` y trae el cambio escrito donde iría. Su mensaje de commit dice qué pasó, por qué
+hace falta y en qué proyecto salió. No sube la versión ni toca `CHANGELOG.md`: eso lo hace quien la aplica.
+- **Si el agente no puede subir la rama** (sin acceso al repo), escribe la propuesta en su feedback y la sube quien
+  coordina.
 - **Un mensaje directo entre sesiones no es un pedido:** puede perderse y no deja rastro.
 
-Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Se aplica directo
-en `master`, con su versión, y se cierra el issue con el commit. Lo que **cambia una regla o un permiso**
-(da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar) lo decide el dueño antes de aplicarlo: quien
-mantiene se lo consulta. Un agente no decide eso por otro.
+Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Lee las ramas
+`propuesta/`, aplica en `master` lo que corresponde (reescrito si hace falta), con su versión, y borra la rama. Lo
+que **cambia una regla o un permiso** (da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar) lo decide
+el dueño antes de aplicarlo: quien mantiene se lo consulta. Un agente no decide eso por otro.
 
-Se rechaza, con el motivo en el issue:
+Se rechaza, con el motivo dicho al dueño, y se borra la rama:
 - lo que ya está en el harness;
 - lo que es de un solo proyecto (va en su `project-profile.md`);
 - lo que nombra herramientas o proveedores.
@@ -29,5 +30,5 @@ Se rechaza, con el motivo en el issue:
   en `.claude-plugin/plugin.json` con SemVer: mayor si una regla cambia de sentido o se borra,
   menor si hay una regla nueva, parche si es redacción.
 - Commits sin atribución de IA y con el correo anónimo de GitHub como autor.
-- Una regla que induzca a un agente a una acción insegura no se discute en un issue público: se
+- Una regla que induzca a un agente a una acción insegura no va en una rama, que es pública: se
   reporta como dice [`SECURITY.md`](SECURITY.md).

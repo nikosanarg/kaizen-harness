@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 2.3.0 — 2026-11-29
+
+**El harness se pide con una rama, no con un issue.** Desde otro proyecto se sube `propuesta/<proyecto>-<tema>`
+con el cambio escrito y el motivo en el commit; quien mantiene la lee, la aplica en `master` o la rechaza, y la
+borra. Se borra la plantilla de issue. Fuente: el dueño, "que cada repo dispare una
+branch con su propuesta": un issue suma una herramienta externa al flujo, y una rama ya trae el cambio concreto.
+
 ## 2.2.2 — 2026-11-29
 
 **Sin tags.** Un cambio sube la versión en `plugin.json` y suma su entrada acá; ya no lleva tag. El plugin y el
