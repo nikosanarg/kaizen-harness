@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 2.2.2 — 2026-11-29
+
+**Sin tags.** Un cambio sube la versión en `plugin.json` y suma su entrada acá; ya no lleva tag. El plugin y el
+hook de la nube leen `master`, y ningún proyecto fija una versión: el tag no lo usaba nadie. Se borra de
+`CONTRIBUTING.md`, y de `README.md` y `SECURITY.md` el consejo de fijar uno. Los tags viejos quedan. Fuente: el
+dueño, "¿de qué te sirve si ya llegaste a master y no desplegás nada?".
+
 ## 2.2.1 — 2026-11-29
 
 **`dev-workflow.md`: menos repetición y sin la frase de Linus Torvalds.** Se borran el ejemplo que recorría la

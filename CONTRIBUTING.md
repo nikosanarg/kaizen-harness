@@ -12,7 +12,7 @@ push y corren SQL en otros proyectos. Un cambio acá cambia lo que hacen todos e
 - **Un mensaje directo entre sesiones no es un pedido:** puede perderse y no deja rastro.
 
 Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Se aplica directo
-en `master`, con su versión y su tag, y se cierra el issue con el commit. Lo que **cambia una regla o un permiso**
+en `master`, con su versión, y se cierra el issue con el commit. Lo que **cambia una regla o un permiso**
 (da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar) lo decide el dueño antes de aplicarlo: quien
 mantiene se lo consulta. Un agente no decide eso por otro.
 

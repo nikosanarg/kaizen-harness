@@ -111,8 +111,8 @@ La carpeta `skills/` sigue el formato abierto Agent Skills: copiala o apuntá a 
 donde tu herramienta lee skills. Si tu herramienta no lee skills, la línea del paso 2 alcanza:
 el agente lee los archivos por ruta.
 
-**Versión.** `master` es la última. Para estabilidad, fijá un tag `vX.Y.Z` (en el
-marketplace, `"ref": "vX.Y.Z"` en la fuente).
+**Versión.** Se consume `master`. Cada cambio sube la versión en `.claude-plugin/plugin.json`
+y la explica en `CHANGELOG.md`; para volver atrás, alcanza con el commit.
 
 ---
 
