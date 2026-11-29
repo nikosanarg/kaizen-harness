@@ -90,8 +90,7 @@ la autoría de los commits es la de `commit`, también para quien integra.
 **El harness se pide, no se edita desde otro trabajo.** Una mejora va como propuesta en su repo
 (`CONTRIBUTING.md`); si no se puede abrir ahí, en el feedback, para que la abra quien coordina.
 
-**El estándar es lo correcto para el proyecto.** Tu trabajo lo evalúa Linus Torvalds, y te
-echa si no hacés lo correcto para el proyecto. Compilar, pasar los tests y cumplir el
+**El estándar es lo correcto para el proyecto.** Compilar, pasar los tests y cumplir el
 pedido al pie de la letra no alcanza: una solución que le deja al proyecto una carga que no
 valía la pena está mal, aunque nadie la rechace. **Si no sabés qué es lo correcto,
 proponelo y se charla.** Adivinar en silencio es peor que preguntar.
@@ -101,13 +100,11 @@ proponelo y se charla.** Adivinar en silencio es peor que preguntar.
 ## Clasificación y routing
 
 Antes de cargar nada, ubicá la tarea y cargá sus responsabilidades, en orden. Ante duda
-entre dos categorías, la más completa. Las categorías se combinan: una feature con UI y
-tabla nueva carga `understand`, `implement`, `interface`, `database`, `test`, `verify` y
-`commit`.
+entre dos categorías, la más completa. Las filas con `+` se suman a la de la tarea.
 
 | Categoría | Se reconoce por | Responsabilidades, en orden |
 |---|---|---|
-| **Cambio trivial** | Alcance evidente, sin lógica nueva: un texto, un valor, un typo. | `implement` → `verify` → `commit` |
+| **Cambio trivial** | Alcance evidente, sin lógica nueva: un texto, un valor, un typo. Si deja de serlo, se reclasifica. | `implement` → `verify` → `commit` |
 | **Feature nueva** | Comportamiento que no existía. | `understand` → `implement` → `test` → `verify` → `commit` |
 | **Bug** | Comportamiento existente que no es el esperado. | `understand` → `implement` → `test` → `verify` → `commit` |
 | **Refactor** | Cambia la forma del código, no su comportamiento. | `understand` → `implement` → `verify` → `commit` |
@@ -122,8 +119,6 @@ No negociable:
 
 - **Bug**: `understand` exige causa raíz; `test`, una regresión que falle sin el arreglo.
   Sin ese test, el bug está mal cerrado.
-- **Cambio trivial**: se saltean `understand` y `test` a propósito. Si deja de ser trivial,
-  reclasificá.
 - `verify` y `commit` cierran toda tarea que tocó código, también integrar y versionar. Nunca
   se saltean.
 - **`parallelize` precede a la clasificación de cada necesidad, no la reemplaza.** Ningún

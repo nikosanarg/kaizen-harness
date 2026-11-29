@@ -8,6 +8,18 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 2.2.1 — 2026-11-29
+
+**`dev-workflow.md`: menos repetición y sin la frase de Linus Torvalds.** Se borran el ejemplo que recorría la
+tabla de routing a mano y la viñeta de "Cambio trivial", que repetía la fila; su "si deja de serlo, se
+reclasifica" pasa a la fila. De "El estándar es lo correcto para el proyecto" sale la frase de Linus Torvalds,
+que era tono; queda el contenido. Pasa de 148 a 143 líneas sin cambiar qué carga un agente. Fuente: el dueño,
+con el archivo al borde del presupuesto.
+
+**`CONTRIBUTING.md`: sin pull requests.** Quien mantiene el harness aplica directo en `master`; lo que cambia
+una regla o un permiso se lo consulta antes al dueño. Se borra `.github/CODEOWNERS`, que sólo servía para
+revisar pull requests. Fuente: el dueño, "no lo hicimos nunca y no lo vamos a empezar a hacer".
+
 ## 2.2.0 — 2026-11-28
 
 **El harness se pide, no se edita desde otro trabajo.** Un agente que trabaja en otro proyecto propone por issue

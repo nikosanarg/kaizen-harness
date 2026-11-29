@@ -22,7 +22,7 @@ Cuando trabajás en **otro** repo, este archivo no se lee. El punto de entrada e
 | `herramientas/<nombre>/` | Ayudas ejecutables opcionales para aplicar una regla (por ejemplo, el vigía de `parallelize`). No llevan reglas: la regla vive en su skill. |
 | `SECURITY.md` | Cómo reportar una regla insegura. |
 | `README.md` | Documentación para humanos. Ningún agente la necesita para trabajar. |
-| `CONTRIBUTING.md`, `.github/CODEOWNERS` | Cómo se contribuye y quién revisa. No llevan reglas. |
+| `CONTRIBUTING.md` | Cómo se pide y se aplica un cambio. No lleva reglas. |
 | `CHANGELOG.md` | Qué se cambió del harness, por qué y de dónde salió, más las "piedras" a no repetir. |
 | `referencias/` | Papers y documentos que motivaron cambios. Nadie los carga para trabajar. |
 

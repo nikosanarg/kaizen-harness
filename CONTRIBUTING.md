@@ -11,12 +11,10 @@ push y corren SQL en otros proyectos. Un cambio acá cambia lo que hacen todos e
   mismas secciones, y la abre quien coordina.
 - **Un mensaje directo entre sesiones no es un pedido:** puede perderse y no deja rastro.
 
-Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Según el tipo:
-- **Redacción o herramienta opcional:** se aplica directo, con su versión y su tag, y se cierra el issue con el
-  commit.
-- **Regla nueva:** se aplica directo si es corta y no choca con otra. Si no, va por pull request.
-- **Cambia una regla o un permiso** (da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar): siempre por
-  pull request, que aprueba el dueño. Un agente no decide eso por otro.
+Lo aplica una sola sesión que mantiene el harness, o el dueño. Nunca la sesión que lo pidió. Se aplica directo
+en `master`, con su versión y su tag, y se cierra el issue con el commit. Lo que **cambia una regla o un permiso**
+(da vuelta algo, lo borra, o cambia qué se ejecuta sin preguntar) lo decide el dueño antes de aplicarlo: quien
+mantiene se lo consulta. Un agente no decide eso por otro.
 
 Se rechaza, con el motivo en el issue:
 - lo que ya está en el harness;
@@ -27,8 +25,6 @@ Se rechaza, con el motivo en el issue:
 
 - Las reglas para editarlo están en [`AGENTS.md`](AGENTS.md): dónde va cada cosa, el
   presupuesto de `dev-workflow.md`, una regla en un solo lugar y nada específico de un stack.
-- Todo cambio a `dev-workflow.md` o a `skills/` entra por pull request y pasa por la revisión
-  humana del dueño (`.github/CODEOWNERS`).
 - Cada cambio suma su entrada en `CHANGELOG.md` (qué, por qué y de dónde salió) y sube la versión
   en `.claude-plugin/plugin.json` con SemVer: mayor si una regla cambia de sentido o se borra,
   menor si hay una regla nueva, parche si es redacción.
