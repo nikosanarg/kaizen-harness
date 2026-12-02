@@ -193,9 +193,12 @@ frente: avanza en lo que no depende de los demás —lo suyo, los feedbacks ya e
 reintegración—. No espera mirando ni consultando el estado de cada frente, ni se programa
 recordatorios: deja un **vigía**, un proceso que no consume contexto, revisa la línea de
 cada frente cada uno o dos minutos y lo despierta cuando aparece un cambio de cierre (el del
-harness está en `herramientas/vigia/`). Al aviso integra en el acto, sin que nadie se lo
-pida, en el orden decidido al repartir, y vuelve a dejar el vigía con los frentes que siguen
-abiertos. Si el vigía vence sin novedad, se mira si los frentes siguen vivos.
+harness está en `herramientas/vigia/`) **cuando cerró toda la tanda**. Entonces integra en el
+acto, sin que nadie se lo pida, en el orden decidido al repartir, y corre la batería una sola
+vez sobre el conjunto. Integrar frente por frente repite el merge, la batería y la publicación
+tantas veces como frentes abiertos haya. La excepción es un frente del que dependen los demás,
+o un arreglo urgente: ése se integra al cerrar, y el vigía se relanza con el resto. Si el vigía
+vence sin novedad, se mira si los que siguen abiertos están vivos.
 
 ---
 
