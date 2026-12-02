@@ -8,6 +8,20 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.0 — 2026-12-02
+
+**`parallelize`: se integra cuando cierra toda la tanda, no frente por frente.** El vigía despierta a quien
+coordina cuando todos los frentes publicaron su cierre, y se integra todo junto, con una sola corrida de la
+batería. La excepción es el frente que entra apenas termina (los demás dependen de él, o es urgente): se decide
+al repartir y el vigía se lanza con `-u`. Mayor porque da vuelta la regla anterior, "al aviso integra en el
+acto", que además chocaba con la de correr la batería una sola vez sobre el conjunto. Fuente: rama
+`propuesta/tutipoker-integrar-al-cerrar-todos`; en un proyecto con muchos frentes a la vez, cada cierre repetía
+el merge, la batería de varios minutos y la publicación, y a veces integraba un frente que el siguiente volvía a
+tocar.
+
+**`herramientas/vigia/`**: termina cuando cerraron todos y da una línea `LISTO` por frente; `-u` conserva el
+comportamiento anterior. Al vencer, dice cuántos cerraron y cuáles siguen abiertos.
+
 ## 2.3.0 — 2026-11-29
 
 **El harness se pide con una rama, no con un issue.** Desde otro proyecto se sube `propuesta/<proyecto>-<tema>`

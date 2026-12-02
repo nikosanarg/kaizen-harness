@@ -12,7 +12,7 @@ código; después cada frente sigue su routing.
 
 Termina cuando cada frente tiene un encargo autocontenido, sabe qué territorio ajeno no
 toca, cada superposición inevitable tiene política de fusión decidida, y cada frente tiene
-su orden de integración: entra apenas termina, o espera a cuál.
+su orden de integración: con la tanda, o apenas termina si los demás dependen de él o es urgente.
 
 ---
 
@@ -192,10 +192,12 @@ se hace en serie. La velocidad no le gana a la calidad.
 frente: avanza en lo que no depende de los demás —lo suyo, los feedbacks ya escritos, la
 reintegración—. No espera mirando ni consultando el estado de cada frente, ni se programa
 recordatorios: deja un **vigía**, un proceso que no consume contexto, revisa la línea de
-cada frente cada uno o dos minutos y lo despierta cuando aparece un cambio de cierre (el del
-harness está en `herramientas/vigia/`). Al aviso integra en el acto, sin que nadie se lo
-pida, en el orden decidido al repartir, y vuelve a dejar el vigía con los frentes que siguen
-abiertos. Si el vigía vence sin novedad, se mira si los frentes siguen vivos.
+cada frente cada uno o dos minutos y lo despierta cuando **toda la tanda** publicó su cambio de
+cierre (el del harness está en `herramientas/vigia/`). Entonces integra en el acto, sin que
+nadie se lo pida, en el orden decidido al repartir, con una sola corrida de la batería sobre el
+conjunto: frente por frente, el merge, la batería y la publicación se repiten por cada uno. El
+frente que entra apenas termina se integra al cerrar, y el vigía se relanza con el resto. Si el
+vigía vence sin novedad, se mira si los abiertos siguen vivos.
 
 ---
 

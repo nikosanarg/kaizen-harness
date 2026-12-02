@@ -1,13 +1,16 @@
 # vigia
 
-Escucha las líneas de trabajo de los frentes sin consumir contexto. Termina apenas un frente
-publica su cambio de cierre, es decir, cuando la punta de su rama es un commit con asunto
+Escucha las líneas de trabajo de los frentes sin consumir contexto. Termina cuando **todos**
+publicaron su cambio de cierre, es decir, cuando la punta de cada rama es un commit con asunto
 `HANDOFF: ...`. Que el proceso termine es lo que despierta a quien coordina. La regla que
 aplica está en `skills/parallelize` ("Esperar no es trabajo").
 
 ```bash
-vigia.sh [-i SEGUNDOS] [-m MINUTOS] <repo>:<rama> [<repo>:<rama> ...]
+vigia.sh [-u] [-i SEGUNDOS] [-m MINUTOS] <repo>:<rama> [<repo>:<rama> ...]
 ```
+
+- `-u` termina con el primer frente que cierra. Es para la excepción: un frente del que dependen
+  los demás, o un arreglo urgente que no puede esperar a la tanda.
 
 - `<repo>` es un clon con remoto `origin`: el repositorio donde el frente deja su feedback.
 - `-i` es el intervalo entre vueltas. Por defecto, 90 segundos.
@@ -17,8 +20,8 @@ Lo que imprime al terminar, con su código de salida:
 
 | Código | Salida | Qué sigue |
 |---|---|---|
-| 0 | `LISTO <repo> <rama> <sha> <asunto>` | Leer el feedback, integrar ese frente y relanzar el vigía con los que siguen abiertos. |
-| 3 | `SIN NOVEDAD ...` | Venció el tope. Mirar si los frentes siguen vivos y relanzarlo. |
+| 0 | Una línea `LISTO <repo> <rama> <sha> <asunto>` por frente | Leer los feedbacks e integrar la tanda entera, con una sola corrida de la batería. Con `-u`, una sola línea: integrar ese frente y relanzar con los demás. |
+| 3 | `SIN NOVEDAD ...`, con cuántos cerraron y cuáles siguen abiertos | Venció el tope. Mirar si los abiertos siguen vivos y relanzarlo con todos. |
 | 2 | — | Uso incorrecto. |
 
 En cada vuelta usa `git ls-remote`. Sólo hace un fetch cuando la punta de una rama cambió. Ese
