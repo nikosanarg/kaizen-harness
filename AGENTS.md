@@ -95,8 +95,7 @@ contenido que se mudó, o para nombrar el borde nuevo.
 ## Al terminar un cambio acá
 
 Releé el diff buscando duplicación y contenido específico de stack. Confirmá que
-`dev-workflow.md` sigue dentro de presupuesto. Subí la versión en `.claude-plugin/plugin.json`
-(SemVer: mayor si una regla cambia de sentido o se borra, menor si se agrega una, parche si
-es redacción) y anotá el cambio en `CHANGELOG.md`, bajo esa versión, con su
+`dev-workflow.md` sigue dentro de presupuesto. Subí el parche de la versión en `.claude-plugin/plugin.json`
+(la menor o la mayor, sólo si las pide el dueño) y anotá el cambio en `CHANGELOG.md`, bajo esa versión, con su
 motivo y su fuente; si salió de un paper, el PDF va a `referencias/`. No hay lint, build
 ni tests que correr: la verificación de este repo es esa lectura.

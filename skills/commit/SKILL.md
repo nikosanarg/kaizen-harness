@@ -70,7 +70,8 @@ chequeo que la haga fallar, en la suite de verificación del perfil. La prosa de
 alguien la recuerde; el chequeo no.
 
 Si el proyecto lleva registro de cambios, la entrada va ahora. Si declara convención de
-versionado, se sigue; si no, o no está claro si el cambio la amerita, se pregunta.
+versionado, se sigue; si no, se sube sólo el parche. La menor o la mayor, sólo cuando las pide
+el dueño.
 
 ---
 
@@ -83,7 +84,7 @@ Releé el diff completo. Confirmá que el mensaje dice exactamente lo que hace e
 
 ## Fuera de alcance
 
-Acá no se inventa convención de versionado, ramas ni releases (manda el perfil, ver
+Acá no se inventa convención de ramas ni releases (manda el perfil, ver
 "Documentación del proyecto"), ni se decide sobre push, pull requests o remotos. En un flujo
 paralelo, dónde corre cada frente y en qué orden se reintegra lo fija `parallelize`; acá se
 cierra cada commit, no el conjunto.

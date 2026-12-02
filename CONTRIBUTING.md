@@ -26,9 +26,8 @@ Se rechaza, con el motivo dicho al dueño, y se borra la rama:
 
 - Las reglas para editarlo están en [`AGENTS.md`](AGENTS.md): dónde va cada cosa, el
   presupuesto de `dev-workflow.md`, una regla en un solo lugar y nada específico de un stack.
-- Cada cambio suma su entrada en `CHANGELOG.md` (qué, por qué y de dónde salió) y sube la versión
-  en `.claude-plugin/plugin.json` con SemVer: mayor si una regla cambia de sentido o se borra,
-  menor si hay una regla nueva, parche si es redacción.
+- Cada cambio suma su entrada en `CHANGELOG.md` (qué, por qué y de dónde salió) y sube el parche
+  de la versión en `.claude-plugin/plugin.json`; la menor o la mayor, sólo si las pide el dueño.
 - Commits sin atribución de IA y con el correo anónimo de GitHub como autor.
 - Una regla que induzca a un agente a una acción insegura no va en una rama, que es pública: se
   reporta como dice [`SECURITY.md`](SECURITY.md).

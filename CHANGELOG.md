@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.1 — 2026-12-02
+
+**`commit`: sin convención declarada, se sube sólo el parche.** La menor o la mayor, sólo cuando las pide el
+dueño. Antes, sin convención, se preguntaba cada vez. Este repo pasa a lo mismo: `AGENTS.md` y `CONTRIBUTING.md`
+pedían SemVer por tipo de cambio, una convención que el dueño nunca definió (de ahí salieron el 2.3.0 y el
+3.0.0). Fuente: el dueño, "siempre patch version hasta que te diga lo contrario".
+
 ## 3.0.0 — 2026-12-02
 
 **`parallelize`: se integra cuando cierra toda la tanda, no frente por frente.** El vigía despierta a quien
