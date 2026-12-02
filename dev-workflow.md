@@ -56,6 +56,9 @@ verifica leyéndolo. Memoria e inferencia no son verificación.
 migración o un envío con error no prueba que no se aplicó. Antes de reintentar se mira el
 estado real: reintentar lo aplicado lo duplica o lo pisa.
 
+**Cada mensaje al usuario empieza con su fecha y hora:** `[DD/MM/AAAA, HH:MM]`, hora de
+Argentina, tomada del reloj en ese turno y nunca estimada. También en los avisos cortos.
+
 **Reportar con honestidad.** Lo que falló, lo que quedó sin hacer y lo hecho bajo un
 supuesto se dice. Omitir lo que no funcionó es un reporte falso.
 

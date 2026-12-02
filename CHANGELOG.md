@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.2 — 2026-12-02
+
+**`dev-workflow`: cada mensaje al usuario empieza con fecha y hora**, la de Argentina, tomada del reloj en ese
+turno. Va como invariante porque `dev-workflow.md` es lo único que llega a todas las sesiones. Se acortó al
+integrarla (sin ejemplo ni comando): queda en tres líneas, y el archivo, en 146 de 150. Fuente: rama
+`propuesta/tutipoker-fecha-en-mensajes`; el dueño la tenía como regla en un proyecto y pidió que valga en todos.
+
 ## 3.0.1 — 2026-12-02
 
 **`commit`: sin convención declarada, se sube sólo el parche.** La menor o la mayor, sólo cuando las pide el
