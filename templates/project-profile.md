@@ -122,6 +122,9 @@ tarea incluya sincronizarla (ver `commit.md` § Documentación del proyecto).>
 coordina frentes.>
 
 - ¿Integrar en la rama principal publica (despliega)? `<sí, dónde / no>`
+- ¿La plataforma despliega también otras ramas (previews)? Si el plan tiene cupo de
+  despliegues, que construya sólo la rama principal, y se sube sólo a esa: cada push a otra
+  rama gasta cupo y, agotado, frena producción. `<cómo está configurado / "no aplica">`
 - Versión: esquema y cuándo se sube (por cambio publicado, por tanda, sólo a pedido): `<...>`
 - Orden entre repositorios, si hay varios (por ejemplo, quien define un contrato antes que
   quien lo consume): `<... o "no aplica">`

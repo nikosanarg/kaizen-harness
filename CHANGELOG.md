@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.3 — 2026-12-05
+
+**`templates/project-profile.md`, § Entrega: si la plataforma despliega otras ramas.** Con cupo
+de despliegues, se construye y se sube sólo la rama principal. Salió de nsandev-front y Valle
+Verde: subir la rama de trabajo además de la principal duplicó los despliegues, se agotó el cupo
+del día y producción quedó frenada.
+
 ## 3.0.2 — 2026-12-02
 
 **`dev-workflow`: cada mensaje al usuario empieza con fecha y hora**, la de Argentina, tomada del reloj en ese
