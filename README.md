@@ -77,6 +77,20 @@ de inicio), no lo vuelvas a leer. Si no, leé `../kaizen-harness/dev-workflow.md
 `kaizen-harness:<nombre>`; sin él, `../kaizen-harness/skills/<nombre>/SKILL.md`.
 ```
 
+### Un repo nuevo, completo
+
+Un repo al que le falta alguna de estas piezas trabaja sin el harness y nadie lo nota: la
+sesión no carga las invariantes y el trabajo sale sin ellas.
+
+- `AGENTS.md` (desde `templates/AGENTS.md`) y `CLAUDE.md` con `@AGENTS.md`.
+- `project-profile.md` (desde `templates/project-profile.md`).
+- `.claude/settings.json` y `.claude/hooks/kaizen-harness.mjs` (desde `templates/claude-hook/`).
+- `.product/` en un solo repo del producto (desde `templates/product/`); los demás lo apuntan
+  desde su `AGENTS.md`.
+
+Un repo que nace de una plantilla hereda estos archivos con los datos de la plantilla:
+se reescriben para el producto en el primer cambio, no cuando molesten.
+
 ### Con Claude Code
 
 - **En tu máquina:** el repo es un marketplace. Una vez por máquina, y queda para todos tus

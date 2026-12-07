@@ -78,6 +78,10 @@ contratos externos, integraciones críticas, legado en migración.>
 - Dónde se declara la configuración de cada ambiente: `<...>`
 - Cómo se manejan los secretos: `<...>`
 - Cómo se verifica un cambio de infra localmente: `<...>`
+- Recursos asignados donde corre (CPU, memoria) y cómo se fija el paralelismo de los procesos
+  pesados: `<... o "no aplica">`
+- Servicios externos vigentes (identidad, mail, pagos, almacenamiento) y los descartados, para
+  que nadie construya sobre uno que ya no se usa: `<... o "ninguno">`
 
 ## Interfaz
 
@@ -122,6 +126,8 @@ tarea incluya sincronizarla (ver `commit.md` § Documentación del proyecto).>
 coordina frentes.>
 
 - ¿Integrar en la rama principal publica (despliega)? `<sí, dónde / no>`
+- ¿Un despliegue interrumpe trabajo en curso (colas en memoria, procesos largos)? `<qué se
+  pierde y cómo se evita / no>`
 - ¿La plataforma despliega también otras ramas (previews)? Si el plan tiene cupo de
   despliegues, que construya sólo la rama principal, y se sube sólo a esa: cada push a otra
   rama gasta cupo y, agotado, frena producción. `<cómo está configurado / "no aplica">`

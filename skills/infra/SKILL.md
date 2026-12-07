@@ -55,9 +55,30 @@ Antes de cerrar, tiene que quedar claro cómo se vuelve atrás.
 
 ---
 
+## Lo que el entorno asigna, no lo que el proceso ve
+
+Dentro de un contenedor o una máquina compartida, lo que el proceso lee del sistema
+(núcleos, memoria) puede ser lo del servidor físico y no su cupo. Un proceso de cómputo que
+se reparte según lo que ve abre más trabajo en paralelo del que el cupo sostiene y queda
+varias veces más lento, sin fallar. El paralelismo de un proceso pesado se fija al cupo
+asignado, y se mide en el entorno donde corre: que ande rápido en la máquina de desarrollo
+no dice nada.
+
+---
+
+## Publicar con trabajo en curso
+
+Un despliegue reinicia el proceso. Lo que vivía sólo en su memoria —una cola, un trabajo
+largo a medio hacer— se pierde. Antes de publicar se mira si hay trabajo en curso que
+importe; si el perfil dice que un despliegue lo interrumpe, se espera o se avisa.
+
+---
+
 ## Verificación
 
-Se verifica construyendo y levantando lo tocado, no leyendo el archivo. Si el perfil
+Se verifica construyendo y levantando lo tocado, no leyendo el archivo. Si la construcción no
+se puede reproducir donde trabajás, la primera publicación es la prueba: se sigue hasta verla
+arriba y sana, y un fallo se lee en su registro antes de tocar nada. Si el perfil
 declara cómo, se sigue; si no, se pregunta antes de tocar un ambiente compartido.
 
 ---
