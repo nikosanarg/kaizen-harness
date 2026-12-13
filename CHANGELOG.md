@@ -8,6 +8,11 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.6 — 2026-12-13
+
+**`dev-workflow`: `SUBAG` es con qué se lanzan los subagentes por defecto**, haya o no alguno trabajando. La 3.0.5 lo
+había entendido como los que estaban activos y ponía `NINGUNO`. Fuente: corrección del dueño.
+
 ## 3.0.5 — 2026-12-13
 
 **`dev-workflow`: el encabezado de cada mensaje suma modelo y esfuerzo**, propios y de los subagentes, a la fecha y

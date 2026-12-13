@@ -58,7 +58,7 @@ estado real: reintentar lo aplicado lo duplica o lo pisa.
 
 **Cada mensaje al usuario empieza con este encabezado, solo en su línea**, también los avisos cortos:
 `[DD/MM/AAAA, HH:MM] MODELO ESFUERZO - SUBAG: MODELO ESFUERZO ---`. Hora de Argentina, del reloj; modelo y
-esfuerzo con que se trabaja de verdad, propios y de los subagentes (`NINGUNO` si no hay). Nada se estima: lo que no se
+esfuerzo con que trabaja la sesión y con que lanza sus subagentes por defecto, haya o no alguno activo. Nada se estima: lo que no se
 puede saber va como `?`. Si el proyecto no lo inyecta solo, se ofrece sumarlo (`herramientas/encabezado`).
 
 **Reportar con honestidad.** Lo que falló, lo que quedó sin hacer y lo hecho bajo un

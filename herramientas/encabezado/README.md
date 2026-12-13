@@ -7,8 +7,9 @@ Arma la línea con que empieza cada mensaje al usuario, regla de `dev-workflow.m
 ```
 
 El modelo y el esfuerzo salen del registro de la sesión: lo que contestó de verdad la última vez. Por eso un cambio de
-modelo se ve recién en el mensaje siguiente. Los subagentes son los que trabajaron en la última hora. Lo que no se puede
-leer sale como `?`, y lo completa la sesión.
+modelo se ve recién en el mensaje siguiente. `SUBAG` es con qué se lanzan los subagentes por defecto, haya o no
+alguno trabajando: lo del último lanzado en la sesión o, si no hubo, lo que heredaría uno nuevo. Lo que no se puede leer
+sale como `?`, y lo completa la sesión.
 
 **¿El proyecto ya lo tiene?** Sí, si al empezar el turno llega una línea "Encabezado de este mensaje". Si no llega:
 

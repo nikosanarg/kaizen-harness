@@ -48,27 +48,32 @@ const readJson = (file) => {
   try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; }
 };
 
-/** Los modelos distintos de los subagentes que trabajaron en la última hora. */
-const subagents = (transcript) => {
+/** Agentes de consulta que traen su propio modelo: no dicen con qué se lanzan los demás. */
+const LOOKUPS = new Set(['Explore', 'web-fetch', 'claude-code-guide', 'statusline-setup']);
+
+/** Con qué se lanzan los subagentes: lo del último lanzado en la sesión, o null si todavía no hubo. */
+const lastSubagent = (transcript) => {
   const dir = join(transcript.replace(/\.jsonl$/, ''), 'subagents');
-  if (!existsSync(dir)) return [];
-  const since = Date.now() - 3_600_000;
-  const used = readdirSync(dir)
-    .filter((f) => f.endsWith('.jsonl') && statSync(join(dir, f)).mtimeMs > since)
-    .map((f) => lastUsed(join(dir, f)))
-    .filter(Boolean)
-    .map(label);
-  return [...new Set(used)];
+  if (!existsSync(dir)) return null;
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.jsonl') && !LOOKUPS.has(readJson(join(dir, f.replace(/\.jsonl$/, '.meta.json'))).agentType))
+    .map((f) => ({ file: join(dir, f), born: statSync(join(dir, f)).birthtimeMs }))
+    .sort((a, b) => b.born - a.born);
+  for (const { file } of files) {
+    const used = lastUsed(file);
+    if (used) return used;
+  }
+  return null;
 };
 
 const label = ({ model, effort }) => `${modelName(model)} ${effort ? String(effort).toUpperCase() : '?'}`;
 
-export const header = ({ now, main, subs }) => {
+export const header = ({ now, main, sub }) => {
   const p = Object.fromEntries(
     new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
       .formatToParts(now).map((x) => [x.type, x.value]),
   );
-  return `[${p.day}/${p.month}/${p.year}, ${p.hour}:${p.minute}] ${label(main)} - SUBAG: ${subs.length ? subs.join(', ') : 'NINGUNO'} ---`;
+  return `[${p.day}/${p.month}/${p.year}, ${p.hour}:${p.minute}] ${label(main)} - SUBAG: ${label(sub)} ---`;
 };
 
 const run = () => {
@@ -77,8 +82,11 @@ const run = () => {
   const settings = readJson(join(homedir(), '.claude', 'settings.json'));
   const main = lastUsed(transcript) ?? { model: process.env.ANTHROPIC_MODEL, effort: process.env.CLAUDE_CODE_EFFORT_LEVEL };
   main.effort ??= settings.modelSettings?.[main.model]?.effortLevel ?? (main.model ? settings.effortLevel : undefined);
-  process.stdout.write(`Encabezado de este mensaje: ${header({ now: new Date(), main, subs: transcript ? subagents(transcript) : [] })}
-La respuesta empieza con esa línea y sigue en la línea de abajo. Un \`?\` lo completás con tu modelo o esfuerzo si lo sabés; si en este turno trabaja un subagente que no figura, va el suyo.\n`);
+  // Sin ninguno lanzado, el que se lanzaría: el modelo fijado para subagentes o, si no hay, el de la sesión.
+  const fixed = process.env.CLAUDE_CODE_SUBAGENT_MODEL;
+  const sub = (transcript && lastSubagent(transcript)) || (fixed && fixed !== 'inherit' ? { model: fixed, effort: main.effort } : main);
+  process.stdout.write(`Encabezado de este mensaje: ${header({ now: new Date(), main, sub })}
+La respuesta empieza con esa línea y sigue en la línea de abajo. Un \`?\` lo completás con tu modelo o esfuerzo si lo sabés. SUBAG es con qué se lanzan los subagentes por defecto, haya o no alguno trabajando: si se acordó otro, va ése.\n`);
 };
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
