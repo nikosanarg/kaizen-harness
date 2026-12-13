@@ -9,6 +9,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/herramientas/encabezado/encabezado.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

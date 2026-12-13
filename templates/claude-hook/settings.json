@@ -6,6 +6,9 @@
   "hooks": {
     "SessionStart": [
       { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/kaizen-harness.mjs\"", "timeout": 90 }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/kaizen-harness.mjs\" encabezado", "timeout": 10 }] }
     ]
   }
 }

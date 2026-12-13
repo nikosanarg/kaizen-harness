@@ -56,8 +56,10 @@ verifica leyéndolo. Memoria e inferencia no son verificación.
 migración o un envío con error no prueba que no se aplicó. Antes de reintentar se mira el
 estado real: reintentar lo aplicado lo duplica o lo pisa.
 
-**Cada mensaje al usuario empieza con su fecha y hora:** `[DD/MM/AAAA, HH:MM]`, hora de
-Argentina, tomada del reloj en ese turno y nunca estimada. También en los avisos cortos.
+**Cada mensaje al usuario empieza con este encabezado, solo en su línea**, también los avisos cortos:
+`[DD/MM/AAAA, HH:MM] MODELO ESFUERZO - SUBAG: MODELO ESFUERZO ---`. Hora de Argentina, del reloj; modelo y
+esfuerzo con que se trabaja de verdad, propios y de los subagentes (`NINGUNO` si no hay). Nada se estima: lo que no se
+puede saber va como `?`. Si el proyecto no lo inyecta solo, se ofrece sumarlo (`herramientas/encabezado`).
 
 **Reportar con honestidad.** Lo que falló, lo que quedó sin hacer y lo hecho bajo un
 supuesto se dice. Omitir lo que no funcionó es un reporte falso.

@@ -49,6 +49,7 @@ templates/
   project-profile.md     Plantilla de hechos locales, se copia a cada repo.
 .claude-plugin/          Empaquetado como plugin y marketplace de Claude Code.
 hooks/                   Hook del plugin: carga dev-workflow.md al iniciar sesión.
+herramientas/encabezado/ Script que arma la línea con que empieza cada mensaje al usuario.
 herramientas/vigia/      Script que escucha las líneas de los frentes y despierta al coordinador.
 AGENTS.md                Reglas para editar este repo.
 CHANGELOG.md             Qué se mejoró, por qué, y qué no repetir.
@@ -101,7 +102,7 @@ de inicio), no lo vuelvas a leer. Si no, leé `../kaizen-harness/dev-workflow.md
 
 - **En la nube** (Claude Code on the web): las sesiones en la nube **no instalan plugins**
   declarados en el repo. Copiá `templates/claude-hook/kaizen-harness.mjs` a
-  `.claude/hooks/` del repo y sumá el hook `SessionStart` de `templates/claude-hook/settings.json`. En la
+  `.claude/hooks/` del repo y sumá los hooks `SessionStart` y `UserPromptSubmit` de `templates/claude-hook/settings.json`. En la
   nube clona el harness al lado del repo y carga `dev-workflow.md`; en tu máquina no hace
   nada, porque ahí manda el plugin.
 

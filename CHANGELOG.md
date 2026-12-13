@@ -8,6 +8,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.5 — 2026-12-13
+
+**`dev-workflow`: el encabezado de cada mensaje suma modelo y esfuerzo**, propios y de los subagentes, a la fecha y
+hora de la 3.0.2. Fuente: el dueño, que sigue varias sesiones desde el teléfono y quiere ver con qué se trabajó.
+`herramientas/encabezado` lo arma leyendo el registro de la sesión (lo que contestó, no lo configurado); lo corren el
+plugin y, en la nube, `templates/claude-hook` con el argumento `encabezado`. `dev-workflow.md` queda en 148 de 150.
+
 ## 3.0.4 — 2026-12-12
 
 **`parallelize`: lo que cuesta un frente.** Cuatro reglas: un frente entra en una sesión y las etapas se reparten
