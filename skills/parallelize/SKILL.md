@@ -22,8 +22,15 @@ su orden de integración: con la tanda, o apenas termina si los demás dependen 
 frentes distintos; sin relación pero con un archivo en común, en el mismo: separarlas sólo
 muda el conflicto a la integración.
 
-**Tantos frentes como se puedan atender a la vez.** Menos mezcla territorios; más deja
-trabajo esperando sin ganancia.
+**Tantos frentes como admita el recurso más escaso.** Menos mezcla territorios; más deja
+trabajo esperando. Si todos verifican en la misma máquina y de a uno, el tope lo pone esa
+cola, no cuántos se pueden lanzar.
+
+**Un frente entra en una sesión.** En cada paso, quien ejecuta vuelve a leer toda su
+historia: el doble de pasos cuesta bastante más que el doble. Un pedido con etapas ("primero
+la base, después cada caso") se reparte en un frente por etapa, y la siguiente arranca de
+cero desde el feedback de la anterior. Seguir en la misma sesión porque "ya conoce el tema"
+es lo que más gasta.
 
 Antes de cerrar, ubicá cada necesidad por los archivos que toca. La que no comparte
 territorio con ninguna es su propio frente.
@@ -89,11 +96,16 @@ integración y sigue.
 - **Se guarda antes de lo largo.** Antes de una captura, un render o una corrida larga, el
   cambio queda guardado y publicado en la línea de trabajo: un corte a mitad de algo largo
   no se lleva lo hecho antes.
-- **Lo que mide comparte la máquina: va por turno.** Un frente que necesita medir rendimiento
-  o capturar con el recurso compartido (la GPU, la máquina del usuario) pide turno a quien
-  coordina, espera el permiso y avisa al liberarlo; escribir código y compilar no esperan.
-  Dos mediciones a la vez se inflan una a la otra y ninguna sirve. Un "antes" común se mide
-  una sola vez y lo reusan todos los frentes.
+- **Lo que comparte la máquina va por turno, en orden de llegada.** Medir, capturar con la GPU
+  o compilar cuando falta memoria: dos a la vez se inflan o se tumban. Sin una cola, gana el
+  que pregunta más seguido y otro puede esperar horas. El turno lo suelta también una corrida
+  que falla. Un "antes" común se mide una sola vez y lo reusan todos los frentes.
+- **Esperar turno no puede costar contexto.** Retomar después de una espera larga vuelve a
+  cargar la historia entera. El frente termina primero todo lo que no necesita el turno, lanza
+  una sola espera que lo despierta con el resultado, y junta en un turno todo lo que tenía
+  para correr. No consulta si ya le toca.
+- **La salida larga va a un archivo.** De una corrida se lee el resumen y lo que falló; de las
+  capturas, las que deciden algo. Lo que entra al contexto se paga en cada paso que sigue.
 - **Cada frente verifica su área, no el sistema entero.** La batería lenta de punta a punta
   la corre una sola vez quien reúne todos, con todo integrado: corrida por frente, multiplica
   el tiempo y mide lo que los demás todavía no integraron.
@@ -147,6 +159,9 @@ documentación permanente, se borra; si queda, duplica y se desactualiza.
 ---
 
 ## Antes de repartir
+
+**El harness se actualiza primero.** Los frentes leen la copia que encuentran: una vieja les
+da reglas que ya cambiaron, y nadie lo nota.
 
 **El punto de partida se valida.** Verde (build, lint, tests del proyecto) y con todo
 artefacto no versionado que haga falta reproducido. Roto, se hereda multiplicado por cada

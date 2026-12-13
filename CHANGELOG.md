@@ -8,6 +8,18 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 ---
 
 
+## 3.0.4 — 2026-12-12
+
+**`parallelize`: lo que cuesta un frente.** Cuatro reglas: un frente entra en una sesión y las etapas se reparten
+en sesiones nuevas; el tope de frentes lo pone el recurso más escaso; esperar turno no gasta contexto y la cola va
+por orden de llegada; la salida larga va a un archivo. Se reescribió la del turno, que hacía pasar cada pedido por
+quien coordina. Fuente: el dueño, al ver el consumo de una tanda de seis frentes en una máquina que verificaba de
+a uno. Medido: 220 millones de tokens releídos contra 1,5 escritos; un solo frente, con todas las etapas de un
+pedido, fue el 40%, y otro esperó casi una hora porque su vecino pedía el turno más seguido.
+
+**`parallelize`: el harness se actualiza antes de repartir.** Fuente: esa misma tanda corrió con una copia local
+de hacía un mes, con una historia distinta de la publicada, y nadie lo notó.
+
 ## 3.0.3 — 2026-12-05
 
 **`templates/project-profile.md`, § Entrega: si la plataforma despliega otras ramas.** Con cupo
