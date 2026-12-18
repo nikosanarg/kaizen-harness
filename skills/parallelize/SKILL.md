@@ -181,7 +181,10 @@ recursos—, se propaga a todos; si no, divergen desde el primer paso.
 
 **Cada frente es una sesión remota propia**, salvo que el perfil diga otra cosa: no compite
 por el contexto ni por la máquina de quien coordina, y sigue aunque quien coordina se corte.
-Repartir en agentes locales es la excepción, no el atajo.
+Repartir en agentes locales es la excepción, no el atajo. La máquina de quien coordina se reserva
+para integrar y para lo que necesita su hardware (medir, smokes, capturas, videos): un frente que
+sólo construye código ahí la satura, ensucia las mediciones y alarga cada integración. Que el
+informe vuelva más rápido no justifica construir en local.
 
 **Antes de lanzar, que cada frente pueda trabajar solo.** Los permisos con que arranca (los
 heredados de quien lo lanza y los del repositorio) tienen que dejarle hacer el trabajo de su
