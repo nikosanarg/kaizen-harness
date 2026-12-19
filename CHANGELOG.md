@@ -7,6 +7,13 @@ Los papers y documentos que motivaron cambios están en `referencias/`.
 
 ---
 
+## 3.0.8 — 2026-12-19
+
+- **parallelize: el estado se lee de git, no de quien coordina.** Un tablero de la tanda se arma
+  mecánicamente con ramas de equipo y tarea, integraciones con versión y las casillas del plan; quien
+  coordina sólo agrega lo que espera al dueño. Motivo: en SoGa la Torre de Control (19/12) dio una vista
+  viva sin gastar contexto ni sumar una herramienta de gestión. Fuente: sesión de coordinación de SoGa.
+
 
 ## 3.0.6 — 2026-12-13
 

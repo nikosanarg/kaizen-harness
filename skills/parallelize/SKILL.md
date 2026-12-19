@@ -217,6 +217,13 @@ conjunto: frente por frente, el merge, la batería y la publicación se repiten 
 frente que entra apenas termina se integra al cerrar, y el vigía se relanza con el resto. Si el
 vigía vence sin novedad, se mira si los abiertos siguen vivos.
 
+**El estado se lee de git, no de quien coordina.** Cuando el dueño quiere ver la tanda sin
+preguntar, el tablero sale de lo que ya está en el repositorio: ramas con nombre de equipo y
+tarea, integraciones con su versión, la lista de tareas con sus casillas. Lo arma un proceso
+mecánico, sin modelo, que corre solo; quien coordina agrega a mano sólo lo que git no sabe —lo
+que espera al dueño— y lee sus respuestas al integrar. Una herramienta de gestión aparte sería
+una segunda verdad que mantener y le pediría credenciales a cada frente.
+
 ---
 
 ## Al reintegrar
